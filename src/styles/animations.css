@@ -1,0 +1,272 @@
+/* Storybook Custom Animations & Keyframes */
+
+@keyframes floatGentle {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(-2deg);
+  }
+}
+
+@keyframes flameWiggle {
+
+  0%,
+  100% {
+    transform: scale(1) skewX(0deg);
+    filter: drop-shadow(0 0 10px rgba(255, 180, 50, 0.95)) drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+  }
+
+  25% {
+    transform: scale(1.08, 0.94) skewX(2.5deg);
+    filter: drop-shadow(0 0 14px rgba(255, 200, 60, 1)) drop-shadow(0 0 26px rgba(255, 180, 0, 0.7));
+  }
+
+  50% {
+    transform: scale(0.95, 1.06) skewX(-2.5deg);
+    filter: drop-shadow(0 0 10px rgba(255, 160, 40, 0.9)) drop-shadow(0 0 18px rgba(255, 220, 80, 0.6));
+  }
+
+  75% {
+    transform: scale(1.04, 0.97) skewX(1.5deg);
+    filter: drop-shadow(0 0 16px rgba(255, 220, 80, 1)) drop-shadow(0 0 28px rgba(255, 200, 50, 0.8));
+  }
+}
+
+@keyframes bloomScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+  }
+
+  70% {
+    opacity: 0.9;
+    transform: scale(1.06) translateY(-4px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+    filter: drop-shadow(0 0 15px rgba(249, 215, 75, 0.5));
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 35px rgba(249, 215, 75, 0.9));
+  }
+}
+
+@keyframes teddyHappyBounce {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(-12px) rotate(-3deg);
+  }
+
+  75% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+@keyframes babyWaveGesture {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-4deg) translateY(-3px);
+  }
+
+  75% {
+    transform: rotate(4deg) translateY(-2px);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-page-fade {
+  animation: pageFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-flame-wiggle {
+  animation: flameWiggle 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-bloom-scale {
+  animation: bloomScale 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2.8s ease-in-out infinite;
+}
+
+.animate-teddy-bounce {
+  animation: teddyHappyBounce 2s ease-in-out infinite;
+}
+
+.animate-baby-wave {
+  animation: babyWaveGesture 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Parachute floating up-and-down with left/right swaying and shaking */
+@keyframes parachuteFloatLeft {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg) translateX(0px);
+  }
+  20% {
+    transform: translateY(-14px) rotate(5deg) translateX(8px);
+  }
+  40% {
+    transform: translateY(-28px) rotate(-5deg) translateX(-6px);
+  }
+  60% {
+    transform: translateY(-18px) rotate(6deg) translateX(6px);
+  }
+  80% {
+    transform: translateY(-8px) rotate(-3deg) translateX(-3px);
+  }
+}
+
+@keyframes parachuteFloatRight {
+  0%, 100% {
+    transform: translateY(0px) rotate(4deg) translateX(0px);
+  }
+  20% {
+    transform: translateY(-16px) rotate(-5deg) translateX(-8px);
+  }
+  40% {
+    transform: translateY(-30px) rotate(6deg) translateX(6px);
+  }
+  60% {
+    transform: translateY(-20px) rotate(-4deg) translateX(-6px);
+  }
+  80% {
+    transform: translateY(-10px) rotate(3deg) translateX(3px);
+  }
+}
+
+.animate-parachute-left {
+  animation: parachuteFloatLeft 3.2s ease-in-out infinite !important;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.animate-parachute-right {
+  animation: parachuteFloatRight 3.6s ease-in-out infinite !important;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+@keyframes cloudDriftLeftToRight {
+  0% {
+    transform: translateX(-110%) translateY(0px);
+    opacity: 0.1;
+  }
+  5% {
+    opacity: 0.85;
+  }
+  25% {
+    transform: translateX(25vw) translateY(-8px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(50vw) translateY(4px);
+    opacity: 0.85;
+  }
+  75% {
+    transform: translateX(75vw) translateY(-6px);
+    opacity: 0.9;
+  }
+  95% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(110vw) translateY(0px);
+    opacity: 0.1;
+  }
+}
+
+.animate-cloud-drift {
+  animation: cloudDriftLeftToRight 24s linear infinite !important;
+  animation-delay: -6s !important;
+  will-change: transform;
+}
+
+/* Storybook card bevel and shadow */
+.storybook-card {
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 10px 30px -5px rgba(184, 146, 37, 0.12),
+    0 4px 12px -2px rgba(212, 175, 55, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.storybook-polaroid {
+  background: #FFFFFF;
+  box-shadow: 0 12px 28px -6px rgba(120, 90, 70, 0.18),
+    0 3px 8px -2px rgba(120, 90, 70, 0.1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.storybook-polaroid:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 36px -6px rgba(120, 90, 70, 0.25),
+    0 6px 14px -2px rgba(212, 175, 55, 0.2);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
