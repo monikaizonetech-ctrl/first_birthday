@@ -51,7 +51,7 @@ export default function BackgroundMusicToggle() {
         )}
       </button>
 
-      {/* Background Lullaby Music Toggle Button */}
+      {/* Background Birthday Song Toggle Button */}
       <button
         onClick={handleToggleMusic}
         className={`group flex items-center gap-2 px-3 py-2 rounded-full backdrop-blur-md border shadow-lg transition-all duration-300 cursor-pointer ${
@@ -59,8 +59,8 @@ export default function BackgroundMusicToggle() {
             ? 'bg-gold-400 text-white border-gold-300 shadow-gold-300/40 animate-pulse'
             : 'bg-white/85 text-[#4A3E3D] hover:bg-cream-100 border-gold-200/80 shadow-sm'
         }`}
-        title={isPlaying ? 'Mute storybook music' : 'Play storybook music box'}
-        aria-label={isPlaying ? 'Mute storybook music' : 'Play storybook music box'}
+        title={isPlaying ? 'Mute birthday song' : 'Play birthday song'}
+        aria-label={isPlaying ? 'Mute birthday song' : 'Play birthday song'}
       >
         {isPlaying ? (
           <>
@@ -70,7 +70,7 @@ export default function BackgroundMusicToggle() {
         ) : (
           <>
             <VolumeX className="w-4 h-4 text-[#7A6A67]" />
-            <span className="text-xs font-serif font-medium text-[#7A6A67] hidden md:inline">Lullaby Music</span>
+            <span className="text-xs font-serif font-medium text-[#7A6A67] hidden md:inline">Birthday Song</span>
           </>
         )}
       </button>

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { Calendar, Clock, MapPin, ExternalLink, Sparkles, Star, PartyPopper, ArrowDown } from 'lucide-react';
+import { ExternalLink, ArrowDown } from 'lucide-react';
 import ScrollReveal from '../shared/ScrollReveal';
+import ChapterBadge from '../shared/ChapterBadge';
 
 export default function BirthdayDetailsPage({ data, onScrollToNext }) {
   const [demoCelebration, setDemoCelebration] = useState(false);
@@ -62,159 +63,187 @@ export default function BirthdayDetailsPage({ data, onScrollToNext }) {
   return (
     <section
       id="celebration"
-      className="relative isolate w-full min-h-screen flex flex-col justify-center items-center px-4 py-16 md:py-24 select-none overflow-hidden"
+      className="relative isolate w-full min-h-screen min-h-[216.67vw] md:min-h-screen flex flex-col justify-center items-center px-3 sm:px-4 py-3 sm:py-12 md:py-16 lg:py-3 select-none overflow-hidden bg-[#FDECF2] md:bg-transparent"
     >
       {/* Anchor for birthday navigation alias */}
       <div id="birthday" className="absolute top-0 pointer-events-none" />
 
-      {/* Rich Responsive Full Background Artwork */}
+      {/* Rich Responsive Full Background Artwork (object-cover on mobile and desktop) */}
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <source media="(max-width: 767px)" srcSet="/assets/frame06_celebration_bg_mob.png" />
+        <source media="(max-width: 767px)" srcSet="/assets/frame06_celebration_bg_mob.webp" />
         <img
-          src="/assets/frame06_celebration_bg_desk.png"
+          src="/assets/frame06_celebration_bg_desk.webp"
           alt="Birthday Celebration Background"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover md:object-cover object-center"
         />
       </picture>
 
-      {/* Floating Balloons & Butterflies Overlay */}
-      <div className="absolute top-12 left-6 md:left-12 pointer-events-none opacity-85 animate-float">
-        <img src="/assets/frame06_celebration_balloons.png" alt="Balloons" className="w-28 sm:w-40 md:w-52 drop-shadow-xl" />
-      </div>
-      <div className="absolute top-16 right-10 pointer-events-none opacity-80 animate-floatSlow">
-        <img src="/assets/shared_butterflies.png" alt="Butterflies" className="w-24 sm:w-36 drop-shadow-md" />
-      </div>
+      <div className="relative z-10 max-w-5xl xl:max-w-6xl w-full mx-auto my-auto flex flex-col items-center px-[40px] py-3 sm:p-0">
 
-      <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-center">
+        {/* 1. TOP CHAPTER BADGE */}
+        <ScrollReveal animation="fade-up" duration={600}>
+          <ChapterBadge label="Chapter V • Birthday Celebration Details" />
+        </ScrollReveal>
 
-        {/* Section Header */}
+        {/* 2. "Let's Celebrate!" TITLE WITH CROWN & SPARKLES */}
         <ScrollReveal animation="fade-up" duration={700}>
-          <div className="text-center mb-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-peach-100 border border-peach-300 text-xs md:text-sm font-bold tracking-widest text-[#5C4542] uppercase mb-3 shadow-md">
-              <PartyPopper className="w-4 h-4 text-gold-600" />
-              Chapter V &bull; Birthday Celebration Details
-              <PartyPopper className="w-4 h-4 text-gold-600" />
+          <div className="flex flex-col items-center justify-center relative mb-1.5 sm:mb-2">
+            {/* Little Gold Crown on top */}
+            <div className="text-xl sm:text-3xl -mb-1 animate-bounceGentle">👑</div>
+            
+            {/* Main Headline with pink glowing stroke & 3D shadow */}
+            <div className="relative inline-block text-center">
+              <span className="absolute -left-6 top-1 text-gold-400 text-lg hidden sm:inline">✨</span>
+              <h2 className="font-serif text-3xl sm:text-6xl lg:text-5xl font-black text-[#D42B6A] tracking-tight drop-shadow-[0_4px_12px_rgba(255,255,255,0.95)] italic">
+                Let's Celebrate!
+              </h2>
+              <span className="absolute -right-6 top-1 text-gold-400 text-lg hidden sm:inline">✨</span>
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#362725] font-black tracking-tight drop-shadow-sm">
-              Let's Celebrate!
-            </h2>
-            <p className="font-script text-2xl sm:text-3xl md:text-4xl text-dustypink-400 mt-2">
-              You are warmly invited to Yazhini's First Birthday Party
-            </p>
+
+            {/* 3. PINK FOLDED RIBBON BANNER FOR SUBTITLE */}
+            <div className="relative mt-0.5 sm:mt-1 flex items-center justify-center">
+              <div className="relative px-3 sm:px-10 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#FF7EA7] via-[#FF5D8F] to-[#FF7EA7] text-white shadow-[0_6px_20px_rgba(255,93,143,0.45)] border border-white/60 flex items-center justify-center gap-1 sm:gap-2">
+                <span className="text-[9px] sm:text-xs">💖</span>
+                <p className="font-serif text-[9px] sm:text-base font-bold tracking-wide drop-shadow-sm whitespace-nowrap text-center">
+                  You are warmly invited to <span className="underline decoration-white/70">Yazhini's</span> First Birthday Party
+                </p>
+                <span className="text-[9px] sm:text-xs">💖</span>
+              </div>
+            </div>
           </div>
         </ScrollReveal>
 
-        {/* PROMINENT LIVE COUNTDOWN HERO CARD */}
-        <div className="w-full max-w-3xl mb-12">
+        {/* 4. PROMINENT LIVE COUNTDOWN HERO CARD WITH CUTE PINK TAGS */}
+        <div className="w-full max-w-xl lg:max-w-2xl mb-2 sm:mb-3">
           <ScrollReveal animation="scale-up" duration={800}>
-            <div className="relative p-6 sm:p-10 rounded-[40px] bg-[#FFFDF9]/95 backdrop-blur-xl border-3 border-gold-400 shadow-[0_25px_60px_-15px_rgba(180,120,60,0.3)] text-center overflow-hidden">
+            <div className="relative p-2.5 sm:p-5 lg:p-4 rounded-[24px] sm:rounded-[36px] bg-[#FFFBF7]/95 border-2 sm:border-3 border-[#F7C687] shadow-[0_12px_32px_rgba(247,198,135,0.4)] text-center overflow-visible">
+              
+              {/* Pink Bow Centered at the top */}
+              <div className="absolute -top-3 sm:-top-3.5 left-1/2 -translate-x-1/2 text-lg sm:text-2xl drop-shadow-md z-20">
+                🎀
+              </div>
 
-              {/* Corner Decorative Starbursts */}
-              <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-gold-400" />
-              <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-gold-400" />
-              <div className="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-gold-400" />
-              <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-gold-400" />
+              {/* Title inside card */}
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-1 sm:mb-2 mt-0.5">
+                <span className="text-gold-500 text-xs sm:text-sm">✨</span>
+                <h3 className="font-serif text-[10px] sm:text-sm uppercase tracking-widest text-[#7C3A21] font-black">
+                  Live Countdown to the Celebration
+                </h3>
+                <span className="text-gold-500 text-xs sm:text-sm">✨</span>
+              </div>
 
-              {!timeLeft.isCelebration ? (
-                <div className="flex items-center justify-center gap-2 mb-6">
-                  <Sparkles className="w-5 h-5 text-gold-500 fill-gold-400" />
-                  <h3 className="font-serif text-sm sm:text-base md:text-lg uppercase tracking-widest text-gold-600 font-black">
-                    Live Countdown to the Celebration
-                  </h3>
-                  <Sparkles className="w-5 h-5 text-gold-500 fill-gold-400" />
+              {/* Countdown Row flanked by Party Popper & Cake Accents */}
+              <div className="flex items-center justify-center gap-2 sm:gap-4 mt-3.5 sm:mt-4 mb-1.5 sm:mb-2">
+                {/* Left Party Popper Accent */}
+                <div className="text-2xl sm:text-3xl hidden sm:block animate-floatGentle">🎉</div>
+
+                {/* 4 Pink Rounded Tags with Colons in between */}
+                <div className="flex items-center gap-1 sm:gap-2.5">
+                  {[
+                    { label: 'DAYS', value: timeLeft.days },
+                    { label: 'HOURS', value: timeLeft.hours },
+                    { label: 'MINUTES', value: timeLeft.minutes },
+                    { label: 'SECONDS', value: timeLeft.seconds },
+                  ].map((unit, i, arr) => (
+                    <React.Fragment key={i}>
+                      <div className="flex flex-col items-center justify-between w-[48px] sm:w-20 h-[52px] sm:h-[86px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#FFF5F8] to-[#FFE3EC] border-2 border-[#FF94BA] shadow-[0_6px_14px_rgba(255,148,186,0.35)] overflow-hidden hover:scale-105 transition-transform">
+                        {/* Little hole accent on top of tag */}
+                        <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#FF7EA7] mt-0.5 sm:mt-1 opacity-70" />
+                        <span className="font-serif text-xl sm:text-3xl font-black text-[#4A1E2B] tracking-tight leading-none my-auto">
+                          {String(unit.value).padStart(2, '0')}
+                        </span>
+                        <div className="w-full bg-[#E91E63] py-0.5 sm:py-1 text-center">
+                          <span className="text-[8px] sm:text-[10px] font-sans tracking-wider uppercase text-white font-black block">
+                            {unit.label}
+                          </span>
+                        </div>
+                      </div>
+                      {/* Pink separator colon */}
+                      {i < arr.length - 1 && (
+                        <span className="font-serif text-base sm:text-2xl font-black text-[#FF7EA7] animate-pulse">:</span>
+                      )}
+                    </React.Fragment>
+                  ))}
                 </div>
-              ) : (
-                <div className="py-3 px-6 rounded-2xl bg-gradient-to-r from-peach-200 via-gold-200 to-dustypink-200 border-2 border-gold-400 mb-6 animate-bounceGentle shadow-lg">
-                  <div className="flex items-center justify-center gap-2">
-                    <PartyPopper className="w-7 h-7 text-gold-600" />
-                    <h3 className="font-serif text-2xl sm:text-3xl font-black text-gold-600 tracking-wide uppercase">
-                      THE CELEBRATION HAS BEGUN! 🎂
-                    </h3>
-                    <PartyPopper className="w-7 h-7 text-gold-600" />
+
+                {/* Right Birthday Cake Accent */}
+                <div className="text-2xl sm:text-3xl hidden sm:block animate-floatGentle">🎂</div>
+              </div>
+
+              {/* CELEBRATION IS LIVE BANNER (Visible only when countdown reaches 0) */}
+              {timeLeft.isCelebration && (
+                <div className="mt-2 inline-block w-full max-w-md animate-pulse">
+                  <div className="px-3 sm:px-4 py-1 rounded-xl bg-gradient-to-r from-[#FFF6DE] via-[#FFE9B3] to-[#FFF6DE] border border-[#E8C56B] shadow-xs text-center">
+                    <span className="font-serif text-xs sm:text-sm font-black text-[#7C3A21] uppercase tracking-wide">
+                      🎂 THE CELEBRATION HAS BEGUN! 🎂
+                    </span>
                   </div>
-                  <p className="font-script text-2xl text-dustypink-500 mt-1">Let the sweet memories and joyful laughs begin!</p>
                 </div>
               )}
-
-              {/* 4 Prominent High-Contrast Countdown Units */}
-              <div className="grid grid-cols-4 gap-3 sm:gap-6 max-w-xl mx-auto">
-                {[
-                  { label: 'DAYS', value: timeLeft.days },
-                  { label: 'HOURS', value: timeLeft.hours },
-                  { label: 'MINUTES', value: timeLeft.minutes },
-                  { label: 'SECONDS', value: timeLeft.seconds },
-                ].map((unit, i) => (
-                  <div
-                    key={i}
-                    className="flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-gradient-to-b from-[#FFF5ED] via-[#FFFDF9] to-[#FDF0F3] border-2 border-gold-300 shadow-md group hover:border-gold-500 hover:scale-105 transition-all"
-                  >
-                    <span className="font-serif text-3xl sm:text-5xl md:text-6xl font-black text-[#362725] tracking-tight">
-                      {String(unit.value).padStart(2, '0')}
-                    </span>
-                    <span className="text-[11px] sm:text-xs font-sans tracking-widest uppercase text-[#7A605D] font-bold mt-1">
-                      {unit.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Demo Celebration Toggle */}
-              <div className="mt-6 pt-4 border-t border-gold-200 flex items-center justify-center gap-2">
-                <span className="text-xs text-[#7A6A67] font-sans">Preview countdown zero state:</span>
-                <button
-                  onClick={() => setDemoCelebration(!demoCelebration)}
-                  className="text-xs font-sans px-3.5 py-1 rounded-full bg-cream-200 hover:bg-gold-200 text-[#362725] font-bold border border-gold-400 transition-colors cursor-pointer shadow-sm"
-                >
-                  {demoCelebration ? 'Reset to Live Timer' : 'Simulate Celebration 🎉'}
-                </button>
-              </div>
 
             </div>
           </ScrollReveal>
         </div>
 
-        {/* INVITATION DETAILS SPREAD: EVENT CARDS + VENUE + REAL BABY PHOTO */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch w-full">
+        {/* 5. SIDE-BY-SIDE EVENT DETAILS CARDS WITH RIBBON BOWS & PINK-GOLD ACCENTS */}
+        <div className="w-full max-w-xl lg:max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-4 items-stretch mb-2 sm:mb-3">
 
-          {/* Left Column: Date & Time Info Card with Baby Photo */}
+          {/* Left Column: Date & Hours & Star Details Card */}
           <div className="lg:col-span-6">
             <ScrollReveal animation="slide-left" duration={800}>
-              <div className="p-6 sm:p-8 rounded-[36px] bg-white/95 backdrop-blur-md border-3 border-gold-300 shadow-xl space-y-5 h-full flex flex-col justify-between">
-
-                <div className="flex items-center gap-4 border-b border-gold-100 pb-4">
-                  <div className="w-14 h-14 rounded-2xl bg-peach-100 border border-peach-200 flex items-center justify-center text-peach-500 shrink-0 shadow-sm">
-                    <Calendar className="w-7 h-7 text-peach-500" />
-                  </div>
-                  <div>
-                    <span className="text-xs uppercase tracking-widest text-[#7A605D] font-bold">Party Date & Day</span>
-                    <h4 className="font-serif text-2xl sm:text-3xl font-black text-[#362725]">
-                      {data.eventDate} ({data.eventDay})
-                    </h4>
-                  </div>
+              <div className="relative p-2.5 sm:p-5 lg:p-4 rounded-[22px] sm:rounded-[32px] bg-[#FFFBF7]/95 border-2 sm:border-3 border-[#FFB8D0] shadow-[0_10px_28px_rgba(255,184,208,0.35)] space-y-1.5 sm:space-y-2.5 h-full flex flex-col justify-between">
+                
+                {/* Little pink ribbon bow centered at top of card */}
+                <div className="absolute -top-2.5 sm:-top-3 left-1/2 -translate-x-1/2 text-base sm:text-xl drop-shadow-sm">
+                  🎀
                 </div>
 
-                <div className="flex items-center gap-4 border-b border-gold-100 pb-4">
-                  <div className="w-14 h-14 rounded-2xl bg-gold-100 border border-gold-200 flex items-center justify-center text-gold-600 shrink-0 shadow-sm">
-                    <Clock className="w-7 h-7 text-gold-600" />
+                {/* Row 1: Date */}
+                <div className="flex items-center justify-between pt-0.5 sm:pt-1">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#FFEAF1] to-[#FFD1E0] border border-[#FF94BA] flex items-center justify-center text-base sm:text-lg shrink-0 shadow-xs">
+                      📅
+                    </div>
+                    <div>
+                      <span className="text-[9px] sm:text-[11px] uppercase tracking-wider text-[#9E4D69] font-bold block leading-tight">Party Date & Day</span>
+                      <h4 className="font-serif text-sm sm:text-xl font-black text-[#4A1E2B] leading-tight">
+                        {data.formattedDate}
+                      </h4>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-xs uppercase tracking-widest text-[#7A605D] font-bold">Celebration Hours</span>
-                    <h4 className="font-serif text-2xl sm:text-3xl font-black text-[#362725]">
-                      {data.startTime} – {data.endTime}
-                    </h4>
-                  </div>
+                  <span className="text-xs text-[#FF85AC]">🤍</span>
                 </div>
 
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-dustypink-100 border border-dustypink-200 flex items-center justify-center text-dustypink-500 shrink-0 shadow-sm">
-                    <Star className="w-7 h-7 text-dustypink-500 fill-dustypink-400" />
+                {/* Row 2: Hours */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#FFF6E5] to-[#FFE7BA] border border-[#E8C56B] flex items-center justify-center text-base sm:text-lg shrink-0 shadow-xs">
+                      ⏰
+                    </div>
+                    <div>
+                      <span className="text-[9px] sm:text-[11px] uppercase tracking-wider text-[#8B4828] font-bold block leading-tight">Celebration Hours</span>
+                      <h4 className="font-serif text-sm sm:text-xl font-black text-[#4A1E2B] leading-tight">
+                        {data.startTime} – {data.endTime}
+                      </h4>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-xs uppercase tracking-widest text-[#7A605D] font-bold">Birthday Star</span>
-                    <h4 className="font-serif text-2xl sm:text-3xl font-black text-[#362725]">
-                      {data.babyName} ({data.nickname})
-                    </h4>
+                  <span className="text-xs text-[#FF85AC]">🤍</span>
+                </div>
+
+                {/* Row 3: Star */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#FFEAF1] to-[#FFD1E0] border border-[#FF94BA] flex items-center justify-center text-base sm:text-lg shrink-0 shadow-xs">
+                      ⭐
+                    </div>
+                    <div>
+                      <span className="text-[9px] sm:text-[11px] uppercase tracking-wider text-[#9E4D69] font-bold block leading-tight">Birthday Star</span>
+                      <h4 className="font-serif text-sm sm:text-xl font-black text-[#4A1E2B] leading-tight">
+                        {data.babyName} ({data.nickname})
+                      </h4>
+                    </div>
                   </div>
+                  <span className="text-xs text-[#FF85AC]">🤍</span>
                 </div>
 
               </div>
@@ -224,36 +253,41 @@ export default function BirthdayDetailsPage({ data, onScrollToNext }) {
           {/* Right Column: Venue & Google Maps Navigation */}
           <div className="lg:col-span-6">
             <ScrollReveal animation="slide-right" duration={800}>
-              <div className="p-6 sm:p-8 rounded-[36px] bg-white/95 backdrop-blur-md border-3 border-gold-300 shadow-xl space-y-6 h-full flex flex-col justify-between">
+              <div className="relative p-2.5 sm:p-5 lg:p-4 rounded-[22px] sm:rounded-[32px] bg-[#FFFBF7]/95 border-2 sm:border-3 border-[#FFB8D0] shadow-[0_10px_28px_rgba(255,184,208,0.35)] space-y-1.5 sm:space-y-2.5 h-full flex flex-col justify-between">
 
-                <div className="space-y-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-sky-100 border border-sky-200 flex items-center justify-center text-sky-500 shrink-0 mt-0.5 shadow-sm">
-                      <MapPin className="w-7 h-7 text-sky-500" />
+                {/* Little pink ribbon bow centered at top of card */}
+                <div className="absolute -top-2.5 sm:-top-3 left-1/2 -translate-x-1/2 text-base sm:text-xl drop-shadow-sm">
+                  🎀
+                </div>
+
+                <div className="space-y-0.5 sm:space-y-1 pt-0.5 sm:pt-1">
+                  <div className="flex items-start gap-2.5 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#FFEAF1] to-[#FFD1E0] border border-[#FF94BA] flex items-center justify-center text-base sm:text-lg shrink-0 mt-0.5 shadow-xs">
+                      📍
                     </div>
                     <div>
-                      <span className="text-xs uppercase tracking-widest text-[#7A605D] font-bold">Party Venue</span>
-                      <h4 className="font-serif text-2xl sm:text-3xl font-black text-[#362725] leading-snug">
+                      <span className="text-[9px] sm:text-[11px] uppercase tracking-wider text-[#9E4D69] font-bold block leading-tight">Party Venue</span>
+                      <h4 className="font-serif text-sm sm:text-xl font-black text-[#4A1E2B] leading-snug">
                         {data.venueName}
                       </h4>
-                      <p className="font-serif text-base sm:text-lg text-[#5C4744] mt-2 leading-relaxed">
+                      <p className="font-serif text-[11px] sm:text-sm text-[#6E424E] mt-0.5 leading-snug sm:leading-relaxed">
                         {data.venueAddress}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Google Maps Location Link Button */}
-                <div className="pt-2">
+                {/* Google Maps Location Link Button - Magenta Pink Gradient Pill */}
+                <div className="pt-0.5">
                   <a
                     href={data.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group w-full inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-sky-400 via-sky-500 to-sky-600 hover:from-sky-500 hover:to-sky-700 text-white font-serif font-black text-lg shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer border border-white/80"
+                    className="group w-full inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-[#D81B60] via-[#E91E63] to-[#D81B60] hover:from-[#C2185B] hover:to-[#C2185B] text-white font-serif font-black text-xs sm:text-sm shadow-[0_6px_20px_rgba(216,27,96,0.4)] hover:shadow-xl hover:scale-102 active:scale-95 transition-all cursor-pointer border-2 border-white"
                   >
-                    <MapPin className="w-5 h-5 text-white" />
+                    <span className="text-sm sm:text-base">🗺️</span>
                     <span>Get Directions on Google Maps</span>
-                    <ExternalLink className="w-5 h-5 text-white/90 group-hover:translate-x-1 transition-transform" />
+                    <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/90 group-hover:translate-x-1 transition-transform" />
                   </a>
                 </div>
 
@@ -263,14 +297,15 @@ export default function BirthdayDetailsPage({ data, onScrollToNext }) {
 
         </div>
 
-        {/* Next Chapter CTA Button */}
-        <div className="mt-10">
+        {/* 6. BOTTOM RIBBON BUTTON: "View Memory Keepsake Gallery ↓" */}
+        <div className="mt-1 sm:mt-3 lg:mt-2">
           <button
             onClick={() => onScrollToNext('gallery')}
-            className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-dustypink-400 via-peach-400 to-gold-400 text-white font-serif font-bold text-base shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer border border-white"
+            className="inline-flex items-center gap-2 px-6 sm:px-8 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-[#D81B60] via-[#E91E63] to-[#D81B60] hover:from-[#C2185B] hover:to-[#C2185B] text-white font-serif font-black text-xs sm:text-sm shadow-[0_8px_25px_rgba(216,27,96,0.45)] hover:shadow-[0_12px_32px_rgba(216,27,96,0.6)] hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white"
           >
+            <span className="text-sm sm:text-base">🖼️</span>
             <span>View Memory Keepsake Gallery</span>
-            <ArrowDown className="w-4 h-4 animate-bounce" />
+            <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-bounce" />
           </button>
         </div>
 

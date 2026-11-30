@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, ZoomIn, Heart, Star, ArrowDown } from 'lucide-react';
 import GalleryLightbox from '../shared/GalleryLightbox';
+import ChapterBadge from '../shared/ChapterBadge';
 import ScrollReveal from '../shared/ScrollReveal';
 
 export default function MemoryGalleryPage({ data, onScrollToNext }) {
@@ -29,9 +30,9 @@ export default function MemoryGalleryPage({ data, onScrollToNext }) {
     >
       {/* Rich Responsive Full Background Artwork */}
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <source media="(max-width: 767px)" srcSet="/assets/frame07_gallery_bg_mob.png" />
+        <source media="(max-width: 767px)" srcSet="/assets/frame07_gallery_bg_mob.webp" />
         <img
-          src="/assets/frame07_gallery_bg_desk.png"
+          src="/assets/frame07_gallery_bg_desk.webp"
           alt="Gallery Background"
           className="w-full h-full object-cover object-center"
         />
@@ -39,7 +40,7 @@ export default function MemoryGalleryPage({ data, onScrollToNext }) {
 
       {/* Floating Butterflies Overlay */}
       <div className="absolute top-10 right-10 pointer-events-none opacity-80 animate-floatSlow">
-        <img src="/assets/shared_butterflies.png" alt="Butterflies" className="w-28 sm:w-36 drop-shadow-md" />
+        <img src="/assets/shared_butterflies.webp" alt="Butterflies" className="w-28 sm:w-36 drop-shadow-md" />
       </div>
 
       <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-center">
@@ -47,11 +48,7 @@ export default function MemoryGalleryPage({ data, onScrollToNext }) {
         {/* Section Header */}
         <ScrollReveal animation="fade-up" duration={700}>
           <div className="text-center mb-12 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-dustypink-100 border border-dustypink-300 text-xs md:text-sm font-bold tracking-widest text-dustypink-500 uppercase mb-3 shadow-md">
-              <Heart className="w-4 h-4 fill-dustypink-400 text-dustypink-400" />
-              Chapter VI &bull; Baby Memory Keepsake Gallery
-              <Heart className="w-4 h-4 fill-dustypink-400 text-dustypink-400" />
-            </div>
+            <ChapterBadge label="Chapter VI • Baby Memory Keepsake Gallery" />
             <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#362725] font-black tracking-tight drop-shadow-sm">
               Little Moments, Big Memories
             </h2>

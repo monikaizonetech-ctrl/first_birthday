@@ -258,6 +258,139 @@
     0 6px 14px -2px rgba(212, 175, 55, 0.2);
 }
 
+/* Gentle Falling Birthday Elements (Confetti, Stars, Balloons, Hearts, Sparkles) */
+@keyframes birthdayFallGentle {
+  0% {
+    transform: translateY(-40px) translateX(0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(55vh) translateX(25px) rotate(180deg) scale(1);
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(120vh) translateX(-20px) rotate(360deg) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes birthdayFallSway {
+  0% {
+    transform: translateY(-50px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  35% {
+    transform: translateY(38vh) translateX(-35px) rotate(-25deg);
+  }
+  65% {
+    transform: translateY(78vh) translateX(35px) rotate(25deg);
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(120vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.animate-birthday-fall-1 {
+  animation: birthdayFallGentle 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-birthday-fall-2 {
+  animation: birthdayFallSway 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-birthday-fall-3 {
+  animation: birthdayFallGentle 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-birthday-fall-4 {
+  animation: birthdayFallSway 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-birthday-fall-5 {
+  animation: birthdayFallGentle 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Baby Growth Navigator Animations (Crawling, Standing, Walking) */
+@keyframes babyCrawlBob {
+  0%, 100% {
+    transform: translateX(-1px) translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(2px) translateY(-1.5px) rotate(2deg);
+  }
+}
+
+@keyframes babyStandWobble {
+  0%, 100% {
+    transform: rotate(-4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-1.5px);
+  }
+}
+
+@keyframes babyWalkStep {
+  0%, 100% {
+    transform: translateY(0px) rotate(-5deg) scale(1);
+  }
+  25% {
+    transform: translateY(-2.5px) rotate(0deg) scale(1.05);
+  }
+  50% {
+    transform: translateY(0px) rotate(5deg) scale(1);
+  }
+  75% {
+    transform: translateY(-2.5px) rotate(0deg) scale(1.05);
+  }
+}
+
+.animate-baby-crawl {
+  animation: babyCrawlBob 0.9s ease-in-out infinite;
+}
+
+.animate-baby-stand {
+  animation: babyStandWobble 1.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-baby-walk {
+  animation: babyWalkStep 0.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes babyStageIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-baby-stage-in {
+  animation: babyStageIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
 

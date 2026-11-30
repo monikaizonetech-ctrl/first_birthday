@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, Sparkles, Heart, ArrowDown } from 'lucide-react';
 import ScrollReveal from '../shared/ScrollReveal';
+import ChapterBadge from '../shared/ChapterBadge';
 
 export default function BabyTimelinePage({ data, onScrollToNext }) {
   return (
@@ -10,9 +11,9 @@ export default function BabyTimelinePage({ data, onScrollToNext }) {
     >
       {/* Rich Responsive Full Background Artwork */}
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <source media="(max-width: 767px)" srcSet="/assets/frame05_timeline_bg_mob.png" />
+        <source media="(max-width: 767px)" srcSet="/assets/frame05_timeline_bg_mob.webp" />
         <img
-          src="/assets/frame05_timeline_bg_desk.png"
+          src="/assets/frame05_timeline_bg_desk.webp"
           alt="Timeline Background"
           className="w-full h-full object-cover object-center"
         />
@@ -20,7 +21,7 @@ export default function BabyTimelinePage({ data, onScrollToNext }) {
 
       {/* Floating Butterflies Overlay */}
       <div className="absolute top-10 left-8 pointer-events-none opacity-80 animate-floatSlow">
-        <img src="/assets/shared_butterflies.png" alt="Butterflies" className="w-28 sm:w-36 drop-shadow-md" />
+        <img src="/assets/shared_butterflies.webp" alt="Butterflies" className="w-28 sm:w-36 drop-shadow-md" />
       </div>
 
       <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-center">
@@ -28,11 +29,7 @@ export default function BabyTimelinePage({ data, onScrollToNext }) {
         {/* Section Header */}
         <ScrollReveal animation="fade-up" duration={700}>
           <div className="text-center mb-12 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-sky-100 border border-sky-300 text-xs md:text-sm font-bold tracking-widest text-sky-600 uppercase mb-3 shadow-md">
-              <Star className="w-4 h-4 fill-sky-400 text-sky-500" />
-              Chapter IV &bull; A Year of Little Wonders
-              <Star className="w-4 h-4 fill-sky-400 text-sky-500" />
-            </div>
+            <ChapterBadge label="Chapter IV • A Year of Little Wonders" />
             <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#362725] font-black tracking-tight drop-shadow-sm">
               A Year of Little Wonders
             </h2>

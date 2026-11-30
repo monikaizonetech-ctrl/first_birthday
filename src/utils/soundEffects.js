@@ -1,5 +1,5 @@
 // Pure Web Audio API Music Box & Sound Effects Synthesizer
-// Provides a warm, magical music-box lullaby (Twinkle Twinkle Little Star melody)
+// Provides a warm, magical music-box "Happy Birthday to You" melody
 // and sparkle sound effects without needing external audio files.
 
 let audioCtx = null;
@@ -57,35 +57,37 @@ function playChimeNote(freq, time, duration = 1.2, volume = 0.12) {
   osc2.stop(time + duration);
 }
 
-// Twinkle Twinkle Little Star frequencies (C5 octave music box)
+// Happy Birthday to You frequencies (F Major music box)
 const NOTE_FREQS = {
-  C: 523.25,
-  D: 587.33,
-  E: 659.25,
-  F: 698.46,
-  G: 783.99,
-  A: 880.00,
-  B: 987.77,
-  C6: 1046.50
+  C5: 523.25,
+  D5: 587.33,
+  E5: 659.25,
+  F5: 698.46,
+  G5: 783.99,
+  A5: 880.00,
+  Bb5: 932.33,
+  C6: 1046.50,
+  D6: 1174.66,
+  F6: 1396.91
 };
 
-const LULLABY_SEQUENCE = [
-  { note: 'C', beats: 1 }, { note: 'C', beats: 1 },
-  { note: 'G', beats: 1 }, { note: 'G', beats: 1 },
-  { note: 'A', beats: 1 }, { note: 'A', beats: 1 },
-  { note: 'G', beats: 2 },
-  { note: 'F', beats: 1 }, { note: 'F', beats: 1 },
-  { note: 'E', beats: 1 }, { note: 'E', beats: 1 },
-  { note: 'D', beats: 1 }, { note: 'D', beats: 1 },
-  { note: 'C', beats: 2 },
-  { note: 'G', beats: 1 }, { note: 'G', beats: 1 },
-  { note: 'F', beats: 1 }, { note: 'F', beats: 1 },
-  { note: 'E', beats: 1 }, { note: 'E', beats: 1 },
-  { note: 'D', beats: 2 },
-  { note: 'G', beats: 1 }, { note: 'G', beats: 1 },
-  { note: 'F', beats: 1 }, { note: 'F', beats: 1 },
-  { note: 'E', beats: 1 }, { note: 'E', beats: 1 },
-  { note: 'D', beats: 2 },
+const BIRTHDAY_SEQUENCE = [
+  // "Happy Birthday to you"
+  { note: 'C5', beats: 0.75 }, { note: 'C5', beats: 0.25 },
+  { note: 'D5', beats: 1 }, { note: 'C5', beats: 1 },
+  { note: 'F5', beats: 1 }, { note: 'E5', beats: 2 },
+  // "Happy Birthday to you"
+  { note: 'C5', beats: 0.75 }, { note: 'C5', beats: 0.25 },
+  { note: 'D5', beats: 1 }, { note: 'C5', beats: 1 },
+  { note: 'G5', beats: 1 }, { note: 'F5', beats: 2 },
+  // "Happy Birthday dear Yazhini"
+  { note: 'C5', beats: 0.75 }, { note: 'C5', beats: 0.25 },
+  { note: 'C6', beats: 1 }, { note: 'A5', beats: 1 },
+  { note: 'F5', beats: 1 }, { note: 'E5', beats: 1 }, { note: 'D5', beats: 2 },
+  // "Happy Birthday to you"
+  { note: 'Bb5', beats: 0.75 }, { note: 'Bb5', beats: 0.25 },
+  { note: 'A5', beats: 1 }, { note: 'F5', beats: 1 },
+  { note: 'G5', beats: 1 }, { note: 'F5', beats: 2.5 },
 ];
 
 export function startLullabyMusic() {
@@ -94,15 +96,15 @@ export function startLullabyMusic() {
   isPlaying = true;
 
   let stepIndex = 0;
-  const tempoMs = 540; // Gentle storybook tempo
+  const tempoMs = 480; // Warm waltz birthday tempo
 
   function scheduleNext() {
     if (!isPlaying) return;
-    const current = LULLABY_SEQUENCE[stepIndex];
+    const current = BIRTHDAY_SEQUENCE[stepIndex];
     const freq = NOTE_FREQS[current.note];
-    playChimeNote(freq, ctx.currentTime, current.beats * 0.9, 0.08);
+    playChimeNote(freq, ctx.currentTime, Math.max(0.45, current.beats * 0.85), 0.08);
 
-    stepIndex = (stepIndex + 1) % LULLABY_SEQUENCE.length;
+    stepIndex = (stepIndex + 1) % BIRTHDAY_SEQUENCE.length;
     currentTimer = setTimeout(scheduleNext, current.beats * tempoMs);
   }
 
