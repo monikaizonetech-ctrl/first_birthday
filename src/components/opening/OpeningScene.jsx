@@ -272,11 +272,20 @@ export default function OpeningScene({ data, onOpenInvitation }) {
       <header className="relative z-20 mt-[138px] sm:mt-0 pt-1 sm:pt-0 text-center w-full max-w-[760px] mx-auto flex flex-col items-center select-none px-2">
         <HangingBanner />
         
-        {/* Baby Name Banner directly at bottom of Hanging Banner (No background, larger elegant font) */}
-        <div className="-mt-1 sm:-mt-2 relative z-30 inline-flex items-center justify-center animate-fade-in">
-          <div className="flex items-center gap-2 sm:gap-3 drop-shadow-[0_2px_10px_rgba(255,255,255,0.95)] pt-0 sm:pt-3 md:pt-[40px]">
+        {/* Subtitle: "Our Little Princess" directly above baby name */}
+        <div className="relative z-30 inline-flex items-center justify-center gap-1.5 sm:gap-2 animate-fade-in mt-1.5 sm:mt-2 md:mt-6">
+          <span className="text-xs sm:text-sm md:text-base">👑</span>
+          <p className="font-script text-xl sm:text-2xl md:text-3xl text-[#D42B6A] font-bold tracking-wider drop-shadow-sm">
+            Our Little Princess
+          </p>
+          <span className="text-xs sm:text-sm md:text-base">👑</span>
+        </div>
+
+        {/* Baby Name Banner (larger elegant font) */}
+        <div className="relative z-30 inline-flex items-center justify-center animate-fade-in -mt-0.5 sm:mt-0">
+          <div className="flex items-center gap-2 sm:gap-3 drop-shadow-[0_2px_10px_rgba(255,255,255,0.95)]">
             <span className="text-lg sm:text-3xl md:text-5xl text-[#E91E63] animate-pulse">✨</span>
-            <span className="font-serif font-black text-[51px] sm:text-4xl md:text-5xl lg:text-[77px] mt-[32px] sm:mt-0 leading-tight text-[#8B2643] tracking-wide drop-shadow-[0_3px_12px_rgba(255,182,193,0.85)]">
+            <span className="font-serif font-black text-[48px] sm:text-4xl md:text-5xl lg:text-[76px] leading-tight text-[#8B2643] tracking-wide drop-shadow-[0_3px_12px_rgba(255,182,193,0.85)]">
               {data?.babyName || 'Yazhini'}
             </span>
             <span className="text-lg sm:text-3xl md:text-5xl text-[#E91E63] animate-pulse">✨</span>

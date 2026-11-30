@@ -20,9 +20,12 @@ export default function FamilyPage({ data }) {
       </picture>
 
       {/* Floating Butterflies Overlay */}
+      <div className="absolute top-8 sm:top-12 md:top-[120px] right-6 sm:right-12 pointer-events-none opacity-80 animate-floatSlow">
+        <img src="/assets/shared_butterflies.webp" alt="Butterflies" className="w-16 sm:w-32 md:w-36 drop-shadow-md" />
+      </div>
 
       <div className="relative z-10 max-w-5xl w-full mx-auto my-auto flex flex-col items-center">
-
+        
         {/* Section Header */}
         <ScrollReveal animation="fade-up" duration={700}>
           <div className="text-center mb-2 sm:mb-8 max-w-2xl">
@@ -38,12 +41,12 @@ export default function FamilyPage({ data }) {
 
         {/* MAIN BALANCED SPREAD: REAL FAMILY PHOTOSHOOT + PARENTS' LOVE CARDS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-6 md:gap-8 items-center w-full">
-
+          
           {/* LEFT: REAL FAMILY PHOTOGRAPH IN ORNATE FRAME */}
           <div className="lg:col-span-6 flex flex-col items-center justify-center">
             <ScrollReveal animation="slide-left" duration={800}>
               <div className="relative p-2 sm:p-6 lg:p-0 rounded-[22px] sm:rounded-[40px] bg-gradient-to-b from-[#FFFDF9] via-[#FDF3F5] to-[#F5ECE0] border-2 sm:border-3 border-gold-400 shadow-[0_20px_50px_-10px_rgba(180,110,80,0.25)] max-w-[235px] sm:max-w-md lg:max-w-none lg:w-[460px] lg:h-[390px] flex items-center justify-center mx-auto">
-
+                
                 {/* Inner Real Family Photo Window */}
                 <div className="relative rounded-xl sm:rounded-3xl overflow-hidden bg-white p-1 sm:p-2.5 lg:p-1.5 border-2 border-gold-300 shadow-inner w-full h-full flex items-center justify-center">
                   <img
@@ -65,14 +68,16 @@ export default function FamilyPage({ data }) {
                 </div>
               </div>
 
-
+              <p className="text-[10px] sm:text-xs font-sans text-[#7A6A67] mt-1.5 sm:mt-3 tracking-wide italic text-center font-medium bg-white/80 px-3 sm:px-4 py-0.5 sm:py-1 rounded-full border border-gold-200 shadow-sm">
+                * Real family photography
+              </p>
             </ScrollReveal>
           </div>
 
           {/* RIGHT: MOMMY & DADDY STORYBOOK CARDS */}
           <div className="lg:col-span-6 flex flex-col space-y-2 sm:space-y-5 lg:space-y-0">
             <ScrollReveal animation="slide-right" duration={800}>
-
+              
               {/* Mommy Card */}
               <div className="p-2.5 sm:p-5 rounded-xl sm:rounded-3xl bg-gradient-to-r from-[#FFF5F7] to-[#FFFDF9] border-2 border-dustypink-300 shadow-md flex items-center gap-2.5 sm:gap-4 hover:shadow-lg transition-shadow mb-2 lg:m-[3px] lg:mb-3.5">
                 <div className="w-9 h-9 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-dustypink-200 flex items-center justify-center text-lg sm:text-3xl shrink-0 shadow-inner">
@@ -81,7 +86,9 @@ export default function FamilyPage({ data }) {
                 <div>
                   <span className="text-[10px] sm:text-xs uppercase tracking-widest text-dustypink-500 font-bold">Loving Mommy</span>
                   <h3 className="font-serif text-base sm:text-2xl font-black text-[#362725] leading-tight">{data.motherName}</h3>
-
+                  <p className="font-serif italic text-[11px] sm:text-sm text-[#6E5552] mt-0.5 leading-snug">
+                    "The warmest hugs, sweet bedtime lullabies, and endless gentle kisses."
+                  </p>
                 </div>
               </div>
 
@@ -93,12 +100,18 @@ export default function FamilyPage({ data }) {
                 <div>
                   <span className="text-[10px] sm:text-xs uppercase tracking-widest text-sky-500 font-bold">Proud Daddy</span>
                   <h3 className="font-serif text-base sm:text-2xl font-black text-[#362725] leading-tight">{data.fatherName}</h3>
-
+                  <p className="font-serif italic text-[11px] sm:text-sm text-[#6E5552] mt-0.5 leading-snug">
+                    "The strongest shoulders, joyful airplane rides, and silly morning giggles."
+                  </p>
                 </div>
               </div>
 
               {/* Family Dedication Note */}
-
+              <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-sage-50/95 border-2 border-sage-300 text-center shadow-sm lg:m-[3px]">
+                <p className="font-serif italic text-[11px] sm:text-base text-[#3E5244] leading-snug sm:leading-relaxed">
+                  "To our beloved {data.babyName}: You are the dream we wished upon a star for, and every day with you is a blessing beyond measure."
+                </p>
+              </div>
 
             </ScrollReveal>
           </div>

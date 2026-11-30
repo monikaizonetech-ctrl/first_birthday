@@ -102,7 +102,7 @@ export default function BabyJourneyPath() {
   const geom = useMemo(() => {
     const w = layout.viewportWidth;
     if (w < 640) {
-      return { svgWidth: 56, xLeft: 8, xRight: 26, startY: 115, endOffset: 120 };
+      return { svgWidth: 44, xLeft: 6, xRight: 16, startY: 115, endOffset: 120 };
     }
     if (w < 1024) {
       return { svgWidth: 84, xLeft: 14, xRight: 66, startY: 125, endOffset: 130 };
@@ -135,7 +135,7 @@ export default function BabyJourneyPath() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="absolute inset-y-0 right-0 z-[26] pointer-events-none select-none"
+      className="hidden md:block absolute inset-y-0 right-0 z-[26] pointer-events-none select-none"
       style={{ width: `${geom.svgWidth}px` }}
     >
       {layout.height > 0 && pathD && (

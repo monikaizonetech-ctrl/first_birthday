@@ -56,10 +56,10 @@ export default function StorybookNav() {
   const currentSectionObj = SECTIONS.find((s) => s.id === activeSection) || SECTIONS[0];
 
   return (
-    <nav aria-label="Storybook chapters" className="fixed bottom-4 sm:bottom-6 right-4 z-40 select-none">
+    <nav aria-label="Storybook chapters" className="fixed bottom-4 sm:bottom-6 left-4 md:left-auto md:right-4 z-40 select-none">
       {/* Chapter Dropup Menu if open */}
       {isOpen && (
-        <div className="absolute bottom-14 right-0 mb-2 w-56 bg-white/95 backdrop-blur-xl border-2 border-gold-400 rounded-3xl shadow-2xl p-3 space-y-1 animate-bloom-scale z-50">
+        <div className="absolute bottom-14 left-0 md:left-auto md:right-0 mb-2 w-56 bg-white/95 backdrop-blur-xl border-2 border-gold-400 rounded-3xl shadow-2xl p-3 space-y-1 animate-bloom-scale z-50">
           <div className="px-3 py-1.5 border-b border-gold-200/60 text-xs font-serif font-bold text-gold-600 uppercase tracking-widest flex items-center justify-between">
             <span>Storybook Chapters</span>
             <BookOpen className="w-3.5 h-3.5 text-gold-500" />
