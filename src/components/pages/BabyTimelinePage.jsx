@@ -1,13 +1,13 @@
 import React from 'react';
-import { Star, Sparkles, Heart, ArrowDown } from 'lucide-react';
+import { Star, Sparkles, Heart } from 'lucide-react';
 import ScrollReveal from '../shared/ScrollReveal';
 import ChapterBadge from '../shared/ChapterBadge';
 
-export default function BabyTimelinePage({ data, onScrollToNext }) {
+export default function BabyTimelinePage({ data }) {
   return (
     <section
       id="timeline"
-      className="relative isolate w-full min-h-screen flex flex-col justify-center items-center px-4 py-16 md:py-24 select-none overflow-hidden"
+      className="relative isolate w-full -mt-px min-h-screen flex flex-col justify-center items-center px-4 py-16 md:py-24 select-none overflow-hidden bg-[#FDECF2]"
     >
       {/* Rich Responsive Full Background Artwork */}
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0">
@@ -25,7 +25,7 @@ export default function BabyTimelinePage({ data, onScrollToNext }) {
       </div>
 
       <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-center">
-        
+
         {/* Section Header */}
         <ScrollReveal animation="fade-up" duration={700}>
           <div className="text-center mb-12 max-w-2xl">
@@ -41,7 +41,7 @@ export default function BabyTimelinePage({ data, onScrollToNext }) {
 
         {/* WINDING TIMELINE JOURNEY WITH REAL BABY MILESTONE PHOTOGRAPHS */}
         <div className="relative w-full max-w-5xl">
-          
+
           {/* Vertical Connecting Track */}
           <div className="absolute top-8 bottom-8 left-6 md:left-1/2 md:-translate-x-1/2 w-2 bg-gradient-to-b from-peach-300 via-gold-400 to-dustypink-300 rounded-full shadow-inner z-0" />
 
@@ -53,9 +53,8 @@ export default function BabyTimelinePage({ data, onScrollToNext }) {
               return (
                 <div
                   key={milestone.id}
-                  className={`flex flex-col md:flex-row items-center gap-6 md:gap-12 pl-12 md:pl-0 ${
-                    isEven ? 'md:flex-row-reverse' : ''
-                  }`}
+                  className={`flex flex-col md:flex-row items-center gap-6 md:gap-12 pl-12 md:pl-0 ${isEven ? 'md:flex-row-reverse' : ''
+                    }`}
                 >
                   {/* Central Milestone Pin on the track */}
                   <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-gold-400 border-3 border-white shadow-xl flex items-center justify-center text-white font-bold text-xs z-20">
@@ -66,7 +65,7 @@ export default function BabyTimelinePage({ data, onScrollToNext }) {
                   <div className={`w-full md:w-[calc(50%-40px)] ${isEven ? 'md:text-right' : 'md:text-left'}`}>
                     <ScrollReveal animation={isEven ? 'slide-left' : 'slide-right'} duration={700}>
                       <div className="p-6 sm:p-8 rounded-[36px] bg-white/95 backdrop-blur-md border-3 border-gold-300 shadow-[0_15px_40px_-10px_rgba(180,120,70,0.2)] hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group">
-                        
+
                         {/* Milestone Age & Tag Badge */}
                         <div className={`flex items-center gap-2 mb-4 ${isEven ? 'md:justify-end' : 'justify-start'}`}>
                           <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-peach-200 to-gold-200 border border-gold-300 text-xs font-black tracking-widest text-[#5C4542] uppercase shadow-sm">
@@ -111,20 +110,6 @@ export default function BabyTimelinePage({ data, onScrollToNext }) {
         </div>
 
         {/* Milestone Note */}
-        <p className="text-xs font-sans text-[#7A6A67] mt-10 tracking-wide italic text-center font-medium bg-white/80 px-5 py-1.5 rounded-full border border-gold-200 shadow-sm">
-          * Real milestone baby photography (easily customizable for each milestone)
-        </p>
-
-        {/* Next Chapter CTA Button */}
-        <div className="mt-8">
-          <button
-            onClick={() => onScrollToNext('celebration')}
-            className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-peach-400 via-gold-400 to-dustypink-400 text-white font-serif font-bold text-base shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer border border-white"
-          >
-            <span>Party Celebration Details & Countdown</span>
-            <ArrowDown className="w-4 h-4 animate-bounce" />
-          </button>
-        </div>
 
       </div>
     </section>

@@ -106,7 +106,7 @@ export default function LoadingScreen({ onLoaded }) {
       img.decoding = 'async';
       img.onload = () => {
         if (typeof img.decode === 'function') {
-          img.decode().catch(() => {}).finally(markOneDone);
+          img.decode().catch(() => { }).finally(markOneDone);
         } else {
           markOneDone();
         }
@@ -128,9 +128,8 @@ export default function LoadingScreen({ onLoaded }) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-cream-100 text-[#4A3E3D] px-6 select-none overflow-hidden transition-opacity duration-400 ${
-        isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
-      }`}
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-cream-100 text-[#4A3E3D] px-6 select-none overflow-hidden transition-opacity duration-400 ${isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
     >
       {/* Background soft ambient glowing circles */}
       <div className="absolute w-96 h-96 rounded-full bg-peach-100/60 blur-3xl -top-20 -left-20 animate-pulse pointer-events-none" />
@@ -171,7 +170,7 @@ export default function LoadingScreen({ onLoaded }) {
         <div className="w-full flex items-center justify-between text-[11px] font-sans tracking-wider text-[#8A7977] mt-3 uppercase font-semibold">
           <span>{stage.label}</span>
           <span>
-            {loadedCount}/{totalCount} &bull; {progress}%
+            {loadedCount}/100 &bull; {progress}%
           </span>
         </div>
       </div>

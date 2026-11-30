@@ -1,21 +1,21 @@
 import React from 'react';
-import { Star, Calendar, Sparkles, Smile, Award, Heart, ArrowDown } from 'lucide-react';
+import { Star, Calendar, Sparkles, Smile, Award, Heart } from 'lucide-react';
 import ScrollReveal from '../shared/ScrollReveal';
 import ChapterBadge from '../shared/ChapterBadge';
 
-export default function BabyIntroductionPage({ data, onScrollToNext }) {
+export default function BabyIntroductionPage({ data }) {
   return (
     <section
       id="baby"
-      className="relative isolate w-full min-h-[177.68vw] md:min-h-screen flex flex-col justify-center items-center px-3 sm:px-4 py-4 sm:py-12 md:py-16 select-none overflow-hidden bg-[#FDECF2] md:bg-transparent"
+      className="relative isolate w-full -mt-px min-h-[177.68vw] md:min-h-screen flex flex-col justify-center items-center px-3 sm:px-4 py-4 sm:py-12 md:py-16 select-none overflow-hidden bg-[#FDECF2]"
     >
-      {/* Rich Responsive Full Background Artwork (object-contain on mobile, object-cover on desktop) */}
+      {/* Rich Responsive Full Background Artwork (object-cover on mobile and desktop) */}
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <source media="(max-width: 767px)" srcSet="/assets/frame03_baby_bg_mob.webp" />
         <img
           src="/assets/frame03_baby_bg_desk.webp"
           alt="Baby Introduction Background"
-          className="w-full h-full object-contain md:object-cover object-center"
+          className="w-full h-full object-cover md:object-cover object-center"
         />
       </picture>
 
@@ -154,17 +154,6 @@ export default function BabyIntroductionPage({ data, onScrollToNext }) {
                   </div>
                 </div>
 
-              </div>
-
-              {/* Next Chapter CTA */}
-              <div className="pt-1.5 sm:pt-2 text-center lg:text-left">
-                <button
-                  onClick={() => onScrollToNext('family')}
-                  className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-2 sm:py-3 rounded-full bg-gradient-to-r from-dustypink-400 via-peach-400 to-gold-400 hover:from-dustypink-500 hover:to-gold-500 text-white font-serif font-bold text-xs sm:text-base shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer border border-white"
-                >
-                  <span>Our Little Family</span>
-                  <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-bounce" />
-                </button>
               </div>
 
             </ScrollReveal>

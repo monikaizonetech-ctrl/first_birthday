@@ -71,10 +71,11 @@ export default function StorybookNav() {
                 <button
                   key={sec.id}
                   onClick={() => scrollTo(sec.id)}
-                  className={`w-full text-left px-3 py-2 rounded-xl font-serif text-xs font-bold transition-all flex items-center justify-between cursor-pointer ${isActive
+                  className={`w-full text-left px-3 py-2 rounded-xl font-serif text-xs font-bold transition-all flex items-center justify-between cursor-pointer ${
+                    isActive
                       ? 'bg-gradient-to-r from-peach-200 to-gold-200 text-[#362725] shadow-sm'
                       : 'hover:bg-cream-100 text-[#6B5A57]'
-                    }`}
+                  }`}
                 >
                   <span>{sec.label}</span>
                   {isActive && <Star className="w-3 h-3 fill-gold-500 text-gold-500" />}
@@ -86,7 +87,40 @@ export default function StorybookNav() {
       )}
 
       {/* Floating Storybook Reading Pill */}
+      <div className="flex items-center gap-2 p-1.5 pl-3 rounded-full bg-white/95 backdrop-blur-xl border-2 border-gold-400 shadow-[0_10px_25px_-5px_rgba(180,120,60,0.3)]">
+        
+        {/* Circular Progress Ring */}
+        <div className="relative w-6 h-6 flex items-center justify-center">
+          <svg className="w-6 h-6 -rotate-90" viewBox="0 0 36 36">
+            <path
+              className="text-cream-200"
+              strokeWidth="4"
+              stroke="currentColor"
+              fill="none"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+            <path
+              className="text-gold-500 transition-all duration-300"
+              strokeDasharray={`${scrollProgress}, 100`}
+              strokeWidth="4"
+              strokeLinecap="round"
+              stroke="currentColor"
+              fill="none"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+          </svg>
+          <span className="absolute text-[8px] font-sans font-bold text-[#4A3735]">{scrollProgress}%</span>
+        </div>
 
+        {/* Current Active Chapter Label Button */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="flex items-center gap-1.5 font-serif text-xs font-bold text-[#362725] hover:text-gold-600 transition-colors cursor-pointer px-1"
+        >
+          <span>{currentSectionObj.label}</span>
+          {isOpen ? <ChevronDown className="w-3.5 h-3.5 text-gold-500" /> : <ChevronUp className="w-3.5 h-3.5 text-gold-500" />}
+        </button>
+      </div>
     </nav>
   );
 }

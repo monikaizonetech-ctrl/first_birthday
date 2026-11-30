@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { ExternalLink, ArrowDown } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import ScrollReveal from '../shared/ScrollReveal';
 import ChapterBadge from '../shared/ChapterBadge';
 
-export default function BirthdayDetailsPage({ data, onScrollToNext }) {
+export default function BirthdayDetailsPage({ data }) {
   const [demoCelebration, setDemoCelebration] = useState(false);
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -63,7 +63,7 @@ export default function BirthdayDetailsPage({ data, onScrollToNext }) {
   return (
     <section
       id="celebration"
-      className="relative isolate w-full min-h-screen min-h-[216.67vw] md:min-h-screen flex flex-col justify-center items-center px-3 sm:px-4 py-3 sm:py-12 md:py-16 lg:py-3 select-none overflow-hidden bg-[#FDECF2] md:bg-transparent"
+      className="relative isolate w-full -mt-px min-h-screen min-h-[216.67vw] md:min-h-screen flex flex-col justify-center items-center px-3 sm:px-4 py-3 sm:py-12 md:py-16 lg:py-3 select-none overflow-hidden bg-[#FDECF2]"
     >
       {/* Anchor for birthday navigation alias */}
       <div id="birthday" className="absolute top-0 pointer-events-none" />
@@ -295,18 +295,6 @@ export default function BirthdayDetailsPage({ data, onScrollToNext }) {
             </ScrollReveal>
           </div>
 
-        </div>
-
-        {/* 6. BOTTOM RIBBON BUTTON: "View Memory Keepsake Gallery ↓" */}
-        <div className="mt-1 sm:mt-3 lg:mt-2">
-          <button
-            onClick={() => onScrollToNext('gallery')}
-            className="inline-flex items-center gap-2 px-6 sm:px-8 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-[#D81B60] via-[#E91E63] to-[#D81B60] hover:from-[#C2185B] hover:to-[#C2185B] text-white font-serif font-black text-xs sm:text-sm shadow-[0_8px_25px_rgba(216,27,96,0.45)] hover:shadow-[0_12px_32px_rgba(216,27,96,0.6)] hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white"
-          >
-            <span className="text-sm sm:text-base">🖼️</span>
-            <span>View Memory Keepsake Gallery</span>
-            <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-bounce" />
-          </button>
         </div>
 
       </div>

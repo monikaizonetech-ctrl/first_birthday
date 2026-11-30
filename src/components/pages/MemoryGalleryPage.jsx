@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Sparkles, ZoomIn, Heart, Star, ArrowDown } from 'lucide-react';
+import { Sparkles, ZoomIn, Heart, Star } from 'lucide-react';
 import GalleryLightbox from '../shared/GalleryLightbox';
 import ChapterBadge from '../shared/ChapterBadge';
 import ScrollReveal from '../shared/ScrollReveal';
 
-export default function MemoryGalleryPage({ data, onScrollToNext }) {
+export default function MemoryGalleryPage({ data }) {
   const [activePhotoIdx, setActivePhotoIdx] = useState(null);
 
   const handleOpenPhoto = (idx) => {
@@ -26,7 +26,7 @@ export default function MemoryGalleryPage({ data, onScrollToNext }) {
   return (
     <section
       id="gallery"
-      className="relative isolate w-full min-h-screen flex flex-col justify-center items-center px-4 py-16 md:py-24 select-none overflow-hidden"
+      className="relative isolate w-full -mt-px min-h-screen flex flex-col justify-center items-center px-4 py-16 md:py-24 select-none overflow-hidden bg-[#FDECF2]"
     >
       {/* Rich Responsive Full Background Artwork */}
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0">
@@ -109,17 +109,6 @@ export default function MemoryGalleryPage({ data, onScrollToNext }) {
         <p className="text-xs font-sans text-[#7A6A67] mt-8 tracking-wide italic text-center font-medium bg-white/80 px-5 py-1.5 rounded-full border border-gold-200 shadow-sm">
           * Real baby photoshoot gallery collection (easily customizable in invitationData.js)
         </p>
-
-        {/* Next Chapter CTA Button */}
-        <div className="mt-8">
-          <button
-            onClick={() => onScrollToNext('thankyou')}
-            className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-peach-400 via-gold-400 to-peach-400 text-white font-serif font-bold text-base shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer border border-white"
-          >
-            <span>With Love & Gratitude (Closing)</span>
-            <ArrowDown className="w-4 h-4 animate-bounce" />
-          </button>
-        </div>
 
       </div>
 

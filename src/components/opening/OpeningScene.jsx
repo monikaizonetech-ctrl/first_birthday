@@ -46,7 +46,7 @@ export default function OpeningScene({ data, onOpenInvitation }) {
   return (
     <section
       id="opening"
-      className="relative isolate w-full min-h-[216.78vw] md:min-h-screen flex flex-col items-center justify-between overflow-hidden select-none px-4 pt-2 pb-8 sm:pb-16 md:py-10 bg-[#FDECF2] md:bg-[#FAF6ED]"
+      className="relative isolate w-full min-h-[216.78vw] md:min-h-screen flex flex-col items-center justify-between overflow-hidden select-none px-4 pt-2 pb-8 sm:pb-16 md:py-10 bg-[#FDECF2]"
     >
       {/* Embedded parachute & flame animation keyframes */}
       <style>{`
@@ -223,7 +223,7 @@ export default function OpeningScene({ data, onOpenInvitation }) {
       `}</style>
 
       {/* 1. Responsive Storybook Background Artwork (Clean Pink Clouds & Stars Canvas) */}
-      <picture className="absolute inset-0 w-full h-full pointer-events-none z-0 bg-[#FDECF2] md:bg-transparent">
+      <picture className="absolute inset-0 w-full h-full pointer-events-none z-0 bg-[#FDECF2]">
         <source media="(max-width: 767px)" srcSet="/assets/frame01_mobile.webp" />
         <img
           src="/assets/frame01_desktop.webp"

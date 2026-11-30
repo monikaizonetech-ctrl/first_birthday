@@ -26,7 +26,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#FAF6ED] text-[#362725] flex flex-col font-sans selection:bg-peach-200 selection:text-dustypink-400 overflow-x-hidden">
+    <div className="relative min-h-screen w-full bg-[#FCE8F0] text-[#362725] flex flex-col font-sans selection:bg-peach-200 selection:text-dustypink-400 overflow-x-hidden">
       
       {/* 1. ASSET PRELOADER / LOADING SCREEN */}
       {isLoading && (
@@ -52,22 +52,22 @@ export default function App() {
           <OpeningScene data={invitationData} onOpenInvitation={() => scrollToSection('welcome')} />
 
           {/* Section 1: Welcome Storybook Spread */}
-          <WelcomePage data={invitationData} onScrollToNext={scrollToSection} />
+          <WelcomePage data={invitationData} />
 
           {/* Section 2: Meet the Birthday Star Profile */}
-          <BabyIntroductionPage data={invitationData} onScrollToNext={scrollToSection} />
+          <BabyIntroductionPage data={invitationData} />
 
           {/* Section 3: Mommy & Daddy (Family Love) */}
-          <FamilyPage data={invitationData} onScrollToNext={scrollToSection} />
+          <FamilyPage data={invitationData} />
 
           {/* Section 4: Baby's First Year Winding Timeline */}
-          <BabyTimelinePage data={invitationData} onScrollToNext={scrollToSection} />
+          <BabyTimelinePage data={invitationData} />
 
           {/* Section 5: Birthday Celebration & Live Countdown */}
-          <BirthdayDetailsPage data={invitationData} onScrollToNext={scrollToSection} />
+          <BirthdayDetailsPage data={invitationData} />
 
           {/* Section 6: Memory Keepsake Scrapbook Gallery with Lightbox */}
-          <MemoryGalleryPage data={invitationData} onScrollToNext={scrollToSection} />
+          <MemoryGalleryPage data={invitationData} />
 
           {/* Section 7: Thank You Closing Page */}
           <ThankYouPage

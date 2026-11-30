@@ -7,15 +7,15 @@ export default function ThankYouPage({ data, onRestart, onScrollToTop }) {
   return (
     <section
       id="thankyou"
-      className="relative isolate w-full min-h-[216.67vw] md:min-h-screen flex flex-col justify-center items-center px-3 sm:px-4 py-3 sm:py-5 select-none overflow-hidden bg-[#FDECF2] md:bg-transparent"
+      className="relative isolate w-full -mt-px min-h-[216.67vw] md:min-h-screen flex flex-col justify-center items-center px-3 sm:px-4 py-3 sm:py-5 select-none overflow-hidden bg-[#FDECF2]"
     >
-      {/* Rich Responsive Full Background Artwork (object-contain on mobile, object-cover on desktop) */}
+      {/* Rich Responsive Full Background Artwork (object-cover on mobile and desktop) */}
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <source media="(max-width: 767px)" srcSet="/assets/frame08_thankyou_bg_mob.webp" />
         <img
           src="/assets/frame08_thankyou_bg_desk.webp"
           alt="Thank You Background"
-          className="w-full h-full object-contain md:object-cover object-center"
+          className="w-full h-full object-cover md:object-cover object-center"
         />
       </picture>
 
