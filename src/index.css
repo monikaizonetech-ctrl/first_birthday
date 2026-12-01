@@ -17,19 +17,19 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Smooth custom pastel scrollbar */
+  /* Custom pastel storybook scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #FAF6ED;
+    background: #FCE8F0;
   }
   ::-webkit-scrollbar-thumb {
-    background: #E7C86A;
+    background: linear-gradient(180deg, #F3AEC0 0%, #E786A0 50%, #E7C86A 100%);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #D4AF37;
+    background: linear-gradient(180deg, #E786A0 0%, #D4AF37 100%);
   }
 }

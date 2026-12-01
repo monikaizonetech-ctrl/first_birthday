@@ -12,7 +12,6 @@ import ThankYouPage from './components/pages/ThankYouPage';
 import BackgroundMusicToggle from './components/shared/BackgroundMusicToggle';
 import StorybookNav from './components/shared/StorybookNav';
 import FallingPetals from './components/shared/FallingPetals';
-import BabyJourneyPath from './components/shared/BabyJourneyPath';
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -45,9 +44,6 @@ export default function App() {
       {/* 3. CONTINUOUS SCROLLING STORYBOOK WEBSITE */}
       {!isLoading && (
         <main className="relative w-full flex flex-col">
-          {/* Left-Side Scroll-Driven Baby Growth Journey Path */}
-          <BabyJourneyPath />
-
           {/* Section 0: Interactive Opening & Candle Lighting */}
           <OpeningScene data={invitationData} onOpenInvitation={() => scrollToSection('welcome')} />
 
